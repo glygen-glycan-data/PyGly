@@ -12,8 +12,12 @@ class GlyGen(GlyGenTS):
             yield acc
 
     def glycans_bytype(self,type):
-         for d in self.ws.glycan_search(glycan_type=type):
-             yield d['glytoucan_ac']
+         for acc in self.ws.glycans_bytype(type):
+             yield acc
+
+    def allglycans(self):
+         for acc in self.ws.allglycans():
+             yield acc
 
 class GlyGenBeta(GlyGenBetaTS):
     pass

@@ -67,3 +67,7 @@ class GlyGenWS(WebServiceResource):
     def glycans_bytype(self,type):
          for i,d in enumerate(self.glycan_search(glycan_type=type)):
              yield d['glytoucan_ac']
+
+    def allglycans(self):
+         for i,d in enumerate(self.glycan_search()):
+             yield d['glytoucan_ac']
