@@ -2001,10 +2001,16 @@ class WURCS20Format(GlycanFormatter):
             mi = self.simplelinkre.search(li)
             if mi:
                 
-                ind1 = self.char2int[mi.group(1)]
-                pos1 = (int(mi.group(2)) if mi.group(2) != "?" else None)
-                ind2 = self.char2int[mi.group(3)]
-                pos2 = (int(mi.group(4)) if mi.group(4) != "?" else None)
+                try:
+                    ind1 = self.char2int[mi.group(1)]
+                    pos1 = (int(mi.group(2)) if mi.group(2) != "?" else None)
+                    ind2 = self.char2int[mi.group(3)]
+                    pos2 = (int(mi.group(4)) if mi.group(4) != "?" else None)
+                except (KeyError, ValueError):
+                    raise UnsupportedLinkError(li)
+
+                if ind1 not in mono or ind2 not in mono:
+                    raise UnsupportedLinkError(li)
 
                 if not (ind1 < ind2):
                     raise MonoOrderLinkError(li)
