@@ -233,7 +233,7 @@ class GlycanBuilderImage(JavaProgram):
               GlycanBuilder2
            """
     main = "GlycanImageCmdline"
-    valid_options = "format scale redend orient notation display opaque force".split()
+    valid_options = "format scale redend orient notation display opaque force fucupright".split()
 
     def __init__(self,glycoctstr,outfile,verbose=False,timeout=15,**kw):
         super(GlycanBuilderImage,self).__init__(verbose=verbose,wait=True,stdout=True,timeout=timeout)

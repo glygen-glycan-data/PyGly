@@ -41,6 +41,7 @@ class GlycanImage(object):
     def __init__(self):
         self._scale = 1.0
         self._orientation = "RL"
+        self._fucupright = True
         self._display = "normalinfo"
         self._notation = "snfg"
         self._redend = True
@@ -89,6 +90,11 @@ class GlycanImage(object):
             return self._orientation
         self._orientation=value
 
+    def fucupright(self,value=None):
+        if value == None:
+            return self._fucupright
+        self._fucupright=value
+
     def display(self,value=None):
         if value == None:
             return self._display
@@ -130,6 +136,7 @@ class GlycanImage(object):
                                    scale=self._scale,
                                    redend=str(self._redend).lower(),
                                    orient=self._orientation,
+                                   fucupright=str(self._fucupright).lower(),
                                    display=self._display,
                                    notation=self._notation,
                                    opaque=str(self._opaque).lower(),
