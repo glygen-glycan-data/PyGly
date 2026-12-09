@@ -1,6 +1,6 @@
 #!/bin/sh
 
-set -x
+set -euxo pipefail
 
 if [[ ! ("$(pwd)" =~ "/PyGly/scripts") ]]; then
   exit 1

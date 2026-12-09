@@ -1,4 +1,5 @@
 #!/bin/sh
+set -euo pipefail
 
 restriction_set_names_standard=(
   "BCSDB"
@@ -41,7 +42,7 @@ GLYGENACC=""
 GNOMERAW=""
 VERBOSE=0
 TAG="-"
-while getopts ":r:g:tvh" o ; do
+while getopts ":r:g:t:vh" o ; do
         case $o in
                 r ) GNOMERAW="$OPTARG";;
                 g ) GLYGENACC="$OPTARG";;
@@ -54,7 +55,7 @@ done
 
 shift $(($OPTIND - 1))
 
-if [ "$1" != "" ]; then
+if [ "${1:-}" != "" ]; then
     TAG="$1"
 fi
 
