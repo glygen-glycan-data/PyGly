@@ -13,6 +13,7 @@ DISP=normalinfo
 SCALE=1.0
 ORIENT=RL
 REDEND=true
+FUCUP=true
 OPAQUE=true
 FORMAT=png
 FORCE=false
@@ -34,6 +35,7 @@ Options:
   -s    Scale. Default: $SCALE.
   -O    Orientation. Default: $ORIENT.
   -r    Reducing-end. Default: $REDEND.
+  -u    Upright Fuc. Default: $FUCUP.
   -w    White-background (opaque). Default: $OPAQUE.
   -f    Format. One of png, svg. Default: $FORMAT.
   -F    Force (overwrite). Default: $FORCE.
@@ -44,13 +46,14 @@ EOF
   exit 1;
 }
                                                                                                                              
-while getopts "n:d:s:O:r:w:f:F:o:vh" o ; do 
+while getopts "n:d:s:O:r:w:f:F:o:u:vh" o ; do 
         case $o in                                                                                                           
                 n ) NOTATION="$OPTARG";;
                 d ) DISP="$OPTARG";;
                 s ) SCALE="$OPTARG";;
                 O ) ORIENT="$OPTARG";;
                 r ) REDEND="$OPTARG";;
+                u ) FUCUP="$OPTARG";;
                 w ) OPAQUE="$OPTARG";;
                 f ) FORMAT="$OPTARG";;
                 F ) FORCE="$OPTARG";;
@@ -64,8 +67,8 @@ done
 shift $(($OPTIND - 1))                                                                                                       
 
 if [ $VERBOSE -eq 1 ]; then
-  echo $JAVA -cp "$JAR" $MAIN notation "$NOTATION" display "$DISP" scale "$SCALE" orient "$ORIENT" redend "$REDEND" opaque "$OPAQUE" format "$FORMAT" force "$FORCE" outdir "$OUTDIR" $@ 1>&2
+  echo $JAVA -cp "$JAR" $MAIN notation "$NOTATION" display "$DISP" scale "$SCALE" orient "$ORIENT" redend "$REDEND" fucupright "$FUCUP" opaque "$OPAQUE" format "$FORMAT" force "$FORCE" outdir "$OUTDIR" $@ 1>&2
 fi
-exec $JAVA -cp "$JAR" $MAIN notation "$NOTATION" display "$DISP" scale "$SCALE" orient "$ORIENT" redend "$REDEND" opaque "$OPAQUE" format "$FORMAT" force "$FORCE" outdir "$OUTDIR" $@ 2>/dev/null | \
-  egrep -w -v '(Leaf edge is not connected to any sequence)'
+exec $JAVA -cp "$JAR" $MAIN notation "$NOTATION" display "$DISP" scale "$SCALE" orient "$ORIENT" redend "$REDEND" fucupright "$FUCUP" opaque "$OPAQUE" format "$FORMAT" force "$FORCE" outdir "$OUTDIR" $@ 2>/dev/null # | \
+  # egrep -w -v '(Leaf edge is not connected to any sequence)'
   # egrep -w -v '(org.glycoinfo|DEBUG|GlycanImageCmdline.main|org.eurocarbdb.application.glycanbuilder|Warning:)'

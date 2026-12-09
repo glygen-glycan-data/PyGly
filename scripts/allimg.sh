@@ -8,6 +8,7 @@ DISP=normalinfo
 SCALE=1.0
 ORIENT=RL
 REDEND=true
+FUCUP=true
 OPAQUE=true
 FORMAT=png
 FORCE=false
@@ -32,6 +33,7 @@ Options:
   -s    Scale. Default: $SCALE.
   -O    Orientation. Default: $ORIENT.
   -r    Reducing-end. Default: $REDEND.
+  -u    Upright Fuc. Default: $FUCUP.
   -w    White-background (opaque). Default: $OPAQUE.
   -f    Format. One of png, svg. Default: $FORMAT.
   -F    Force (overwrite). Default: $FORCE.
@@ -45,7 +47,7 @@ EOF
   exit 1;
 }
                                                                                                                              
-while getopts "p:P:N:n:d:s:O:r:w:f:F:o:vh" o ; do 
+while getopts "p:P:N:n:d:s:O:r:w:f:F:o:u:vh" o ; do 
         case $o in                                                                                                           
                 p ) PATTERN="$OPTARG";;
                 P ) PROCS="$OPTARG";;
@@ -55,6 +57,7 @@ while getopts "p:P:N:n:d:s:O:r:w:f:F:o:vh" o ; do
                 s ) SCALE="$OPTARG";;
                 O ) ORIENT="$OPTARG";;
                 r ) REDEND="$OPTARG";;
+                u ) FUCUP="$OPTARG";;
                 w ) OPAQUE="$OPTARG";;
                 f ) FORMAT="$OPTARG";;
                 F ) FORCE="$OPTARG";;
