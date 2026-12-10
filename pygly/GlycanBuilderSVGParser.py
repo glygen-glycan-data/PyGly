@@ -276,5 +276,6 @@ class GlycanBuilderSVG(GlycanFormatter):
             rootmono = monos[rootmonoindex]
             gly = Glycan(rootmono)
         gly.set_undetermined(undetroots)
+        gly.unset_ids()
         gly.set_ids()
         return gly
