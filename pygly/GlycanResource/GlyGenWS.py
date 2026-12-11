@@ -40,7 +40,9 @@ class GlyGenWS(WebServiceResource):
             yield row
 
     def glycan_search(self, **kw):
-        query=json.dumps(kw)
+        kw0 = {"operation":"AND","query_type":"search_glycan"}
+        kw0.update(kw)
+        query=json.dumps(kw0)
         result = self.query_glycan_search(query=query)
         list_id = result['list_id']
         result = self.query_get_list(search_id=list_id)
