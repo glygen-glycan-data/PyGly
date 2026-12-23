@@ -240,14 +240,23 @@ class GNOme(GNOmeAPI):
     # referenceowl = "http://github.com/glygen-glycan-data/GNOme/releases/latest/download/GNOme.owl"
     referencefmt = 'xml'
 
-    def __init__(self, resource=None, format=None):
+    def __init__(self, resource=None, format=None, outofcore=False):
         if not resource:
             resource = self.referenceowl
             format = self.referencefmt
         elif not format:
             format = 'xml'
-        self.gnome = rdflib.Graph()
-        self.gnome.parse(resource, format=format)
+        if outofcore:
+            assert format == "xml"
+            import pyoxigraph, oxrdflib, tempfile
+            self._store_dir = tempfile.mkdtemp(prefix=".gnome.", suffix=".store")
+            disk_store = pyoxigraph.Store(self._store_dir)
+            self.gnome = rdflib.Graph(store=oxrdflib.OxigraphStore(store=disk_store))
+            self.gnome.parse(resource, format="ox-xml")
+        else:
+            self._store_dir = None
+            self.gnome = rdflib.Graph()
+            self.gnome.parse(resource, format=format)
         self.ns = dict()
         self.ns['owl'] = rdflib.Namespace('http://www.w3.org/2002/07/owl#')
         self.ns['gno'] = rdflib.Namespace('http://purl.obolibrary.org/obo/GNO_')
@@ -267,6 +276,11 @@ class GNOme(GNOmeAPI):
         for s,p,o in self.triples(None,"owl:versionInfo",None):
             self.version = str(o).lower()
             break
+
+    def __del__(self):
+        if getattr(self, '_store_dir', None):
+            import shutil
+            shutil.rmtree(self._store_dir, ignore_errors=True)
 
     def triples(self, subj=None, pred=None, obj=None):
         for (s, p, o) in self.gnome.triples(((self.uri(subj) if subj else None),
@@ -2983,11 +2997,11 @@ def main():
 
     else:
 
-        gnome = GNOme()
+        gnome = GNOme(outofcore=True)
 
         if hasattr(gnome,cmd):
             result = getattr(gnome,cmd)(*sys.argv[1:])
-            if isinstance(result,basestring):
+            if isinstance(result,str):
                 print(result)
             else:
                 for r in result:
