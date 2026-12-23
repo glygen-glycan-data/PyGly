@@ -249,7 +249,7 @@ class GNOme(GNOmeAPI):
         if outofcore:
             assert format == "xml"
             import pyoxigraph, oxrdflib, tempfile
-            self._store_dir = tempfile.mkdtemp(prefix=".gnome.", suffix=".store")
+            self._store_dir = tempfile.mkdtemp(prefix=".gnome.", suffix=".store", dir=".")
             disk_store = pyoxigraph.Store(self._store_dir)
             self.gnome = rdflib.Graph(store=oxrdflib.OxigraphStore(store=disk_store))
             self.gnome.parse(resource, format="ox-xml")
